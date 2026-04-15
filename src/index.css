@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind base;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind components;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-body bg-cream-50 text-brand antialiased;
+  }
+  h1, h2, h3 { @apply font-display; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand text-white px-6 py-3 rounded-full font-body font-medium text-sm tracking-wide 
+           hover:bg-brand-muted transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 
+           active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-outline {
+    @apply border border-brand text-brand px-6 py-3 rounded-full font-body font-medium text-sm tracking-wide 
+           hover:bg-brand hover:text-white transition-all duration-300;
+  }
+  .btn-accent {
+    @apply bg-brand-accent text-white px-6 py-3 rounded-full font-body font-medium text-sm tracking-wide 
+           hover:opacity-90 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5;
+  }
+  .card {
+    @apply bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300;
+  }
+  .input-field {
+    @apply w-full border border-stone-200 rounded-xl px-4 py-3 text-sm font-body text-brand 
+           focus:outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 
+           transition-all duration-200 bg-white placeholder:text-stone-400;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #f5f0e8 25%, #faf7f0 50%, #f5f0e8 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+  .nav-link {
+    @apply text-sm font-medium text-stone-600 hover:text-brand transition-colors duration-200 tracking-wide;
+  }
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-medium text-brand leading-tight;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #faf7f0; }
+::-webkit-scrollbar-thumb { background: #c8956c; border-radius: 3px; }
